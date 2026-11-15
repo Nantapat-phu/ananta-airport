@@ -383,6 +383,19 @@
     });
   }
 
+  /* ---------------- success messages ---------------- */
+  const CHECK = `<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>`;
+  const successText = (flash) => `Flight ${flash.number} ${flash.type === 'added' ? 'added' : 'updated'} successfully`;
+  // Pop-up shown after any add or edit is saved; closes by itself or on click.
+  function toast(msg) {
+    document.getElementById('toast')?.remove();
+    document.body.insertAdjacentHTML('beforeend', `<div id="toast" class="toast" role="status" aria-live="polite">${CHECK}<span>${esc(msg)}</span></div>`);
+    const el = document.getElementById('toast');
+    const hide = () => { el.classList.add('out'); setTimeout(() => el.remove(), 300); };
+    el.addEventListener('click', hide);
+    setTimeout(hide, 3500);
+  }
+
   /* ---------------- Flight details ---------------- */
   const fdState = { filter: '', selected: null, error: '', flash: null };
 
@@ -464,7 +477,7 @@
         <div><h1>Flight details</h1><div class="sub">Search and track all flights · Manager workspace</div></div>
         <a class="btn primary" href="#/flights/new">${ic('plus')}Add flight</a>
       </div>
-      ${flash ? `<div class="notice page-notice">${ic('info')}<div><div class="n-title">Flight ${esc(flash.number)} ${flash.type}</div><div class="n-text">Saved by ${MANAGER} · All changes appear in the Manager activity log</div></div></div>` : ''}
+      ${flash ? `<div class="notice green page-notice" role="status">${CHECK}<div><div class="n-title">${esc(successText(flash))}</div><div class="n-text">Saved by ${MANAGER} · All changes appear in the Manager activity log</div></div></div>` : ''}
       <section class="panel fd-panel" style="margin-top:24px">
         <form class="filters" id="fd-form" novalidate>
           <div class="field ${fdState.error ? 'invalid' : ''}" id="fd-field">
@@ -483,6 +496,7 @@
       </section>
       ${selected ? flightCard(selected) : ''}`;
     app.innerHTML = shell('flights', 'Operations / Flight details', body);
+    if (flash) toast(successText(flash));
 
     const input = document.getElementById('fd-number');
     if (!flash) input.focus();

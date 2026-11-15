@@ -189,6 +189,22 @@ a.nav-item:hover { background: var(--bg); }
 .notice .n-text { margin-top: 4px; font-size: 13px; color: var(--ink-2); line-height: 20px; }
 .notice.red { background: var(--red-soft); }
 .notice.red svg, .notice.red .n-title { color: var(--red-ink); }
+.notice.green { background: var(--green-soft); }
+.notice.green svg, .notice.green .n-title { color: var(--green-ink); flex: none; }
+
+/* ---------- Success toast ---------- */
+.toast {
+  position: fixed; top: 24px; left: 50%; transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px);
+  padding: 14px 20px; border-radius: 12px; cursor: pointer;
+  background: var(--green-ink); color: #fff; font-size: 15px; font-weight: 600;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, .18);
+  animation: toast-in .25s ease-out;
+  transition: opacity .3s, transform .3s;
+}
+.toast svg { flex: none; }
+.toast.out { opacity: 0; transform: translate(-50%, -12px); }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, -12px); } }
 
 /* ---------- Home ---------- */
 .search-grid { margin-top: 18px; display: grid; grid-template-columns: repeat(4, 1fr) 117px; gap: 16.25px; align-items: start; }
